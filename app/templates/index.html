@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinode-AI · AT&amp;C Loss &amp; Vigilance Audit Portal</title>
+  <style>
+    :root { --navy: #19325A; --orange: #C85A32; --bg: #F4F7FB; --card: #FFFFFF; --border: #E2E8F0; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0F172A; }
+    header { background: var(--navy); color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    main { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 26px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: #475569; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    .pill-loss { background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Trinode-AI · AT&amp;C Loss &amp; Vigilance Intelligence</strong>
+      <span style="opacity:0.8; font-size:13px; margin-left:10px;">Odisha DISCOM Feeder Audit &amp; Sec. 135 Route Planner</span>
+    </div>
+    <span class="badge">Human Verification Required · Zero Auto-Penalties</span>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="card">
+        <div class="kpi-label">Avg Predicted AT&amp;C Loss</div>
+        <div class="kpi-val" style="color: var(--orange);" id="k-loss">--</div>
+        <div class="kpi-sub">OERC state avg: 14.6% (FY25–26)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Inspection Macro-F1</div>
+        <div class="kpi-val" id="k-mf1">--</div>
+        <div class="kpi-sub">vs 0.2386 division baseline</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Feeder Billed WAPE</div>
+        <div class="kpi-val" id="k-wape">--</div>
+        <div class="kpi-sub">vs 0.2154 baseline</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Est. Test Assessment</div>
+        <div class="kpi-val" id="k-rec">--</div>
+        <div class="kpi-sub">Across 10,133 flagged keys</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="kpi-label" style="margin-bottom:8px;">Top High-Loss Feeders (Billing vs Collection Decomposition)</div>
+        <table>
+          <thead><tr><th>Feeder</th><th>Month</th><th>Input kWh</th><th>Billing %</th><th>Coll %</th><th>AT&amp;C Loss</th></tr></thead>
+          <tbody id="f-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="kpi-label" style="margin-bottom:8px;">Route-Grouped Inspection Hotspots (By Section)</div>
+        <table>
+          <thead><tr><th>Section</th><th>Division</th><th>Targets</th><th>Top Type</th><th>Est. ₹ Lakhs</th></tr></thead>
+          <tbody id="i-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function init() {
+      const k = await (await fetch('/api/kpis')).json();
+      document.getElementById('k-loss').textContent = k.avg_atc_loss_pct + '%';
+      document.getElementById('k-mf1').textContent = k.insp_mf1.toFixed(4);
+      document.getElementById('k-wape').textContent = k.feeder_wape.toFixed(4);
+      document.getElementById('k-rec').textContent = '₹ ' + k.est_recovery_cr + ' Cr';
+
+      const hotspots = await (await fetch('/api/hotspots')).json();
+      document.getElementById('f-body').innerHTML = hotspots.slice(0, 15).map(r => `
+        <tr>
+          <td>${r.feeder_name || r.feeder_mask_id}</td>
+          <td>${r.month}</td>
+          <td>${r.input_energy_kwh.toLocaleString()}</td>
+          <td>${r.billing_eff_pct}%</td>
+          <td>${r.collection_eff_pct}%</td>
+          <td><span class="pill-loss">${r.atc_loss_pct}%</span></td>
+        </tr>
+      `).join('');
+
+      const insps = await (await fetch('/api/inspections')).json();
+      document.getElementById('i-body').innerHTML = insps.slice(0, 15).map(r => `
+        <tr>
+          <td>${r.section}</td>
+          <td>${r.division}</td>
+          <td>${r.n_targets}</td>
+          <td>${r.top_irregularity}</td>
+          <td>₹ ${r.est_assessment_lakhs}L</td>
+        </tr>
+      `).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

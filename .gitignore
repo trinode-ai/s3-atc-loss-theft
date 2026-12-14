@@ -1,0 +1,24 @@
+# Challenge data & outputs (NEVER commit)
+*.parquet
+*.csv
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+statement_*/
+data/
+local_outputs/
+artifacts/
+catboost_info/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

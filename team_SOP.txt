@@ -1,0 +1,26 @@
+Problem 3 (s3-atc-loss-theft) — Frontend & Backend Handoff 🚀
+
+Hey guys, I’ve finished the v1 dual-task ML pipeline (LightGBM + CatBoost GPU — Inspection Macro-F1 0.3728 vs 0.2386 baseline; Feeder WAPE 0.1975 vs 0.2154 baseline) and pushed the repo with a starter Flask backend + UI. You two now own app/ (backend + frontend polish)!
+
+1. Quick Setup on Your Laptop (Zero Dataset Needed):
+
+powershell
+git clone https://github.com/trinode-ai/s3-atc-loss-theft.git
+cd s3-atc-loss-theft
+pip install flask duckdb
+python app/server.py
+
+Open http://127.0.0.1:5003. Since you don’t have the .parquet files locally, app/server.py automatically runs in synthetic mock mode so you can build the UI right away. When I git pull your changes on my laptop, it will automatically switch to the real predictions!
+
+2. What You Can Build & Polish in app/:
+• UI/UX: Upgrade app/templates/index.html (feeder search/filter, division selector, billing-vs-collection stacked bar charts, downloadable route-grouped inspection evidence sheet CSV).
+• High-Scoring Features (45/100 marks are Impact & Adoption!):
+  - Billing Efficiency vs. Collection Efficiency decomposition per feeder
+  - Route-grouped Section-level vigilance sheets + estimated ₹ recovery per 100 inspections
+  - OERC Vesting Order AT&C benchmark comparison (14.6% state avg; ₹19,413 Cr revenue base; >₹500 Cr enforcement collections)
+  - "Human Verification Required · Zero Auto-Penalties" compliance badge
+• API Rule: Keep /api/kpis, /api/hotspots, and /api/inspections working with the same JSON keys. If you add new endpoints in server.py, follow the same if not has_real_data(): mock + DuckDB pattern.
+
+3. Strict Rules:
+• ⚠️ NEVER upload or commit .parquet, .csv, statement_*/, or local_outputs/ to GitHub (already blocked in .gitignore).
+• If you need the real .parquet files to test locally, ask me and I’ll share them directly via pendrive/Drive—never via GitHub.
