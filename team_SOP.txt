@@ -1,6 +1,6 @@
 Problem 3 (s3-atc-loss-theft) — Frontend & Backend Handoff 🚀
 
-Hey guys, I’ve finished the v1 dual-task ML pipeline (LightGBM + CatBoost GPU — Inspection Macro-F1 0.3728 vs 0.2386 baseline; Feeder WAPE 0.1975 vs 0.2154 baseline) and pushed the repo with a starter Flask backend + UI. You two now own app/ (backend + frontend polish)!
+Hey guys, I’ve finished the v2 dual-task ML pipeline (LightGBM + CatBoost GPU — Inspection Macro-F1 0.3934 vs 0.2386 baseline; Feeder WAPE 0.1801 vs 0.2154 baseline) and pushed the repo with a starter Flask backend + UI. You two now own app/ (backend + frontend polish)!
 
 1. Quick Setup on Your Laptop (Zero Dataset Needed):
 

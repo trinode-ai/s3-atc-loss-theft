@@ -34,8 +34,8 @@ def api_kpis():
             "total_loss_mwh": 14250.0,
             "n_inspections": 10133,
             "est_recovery_cr": 18.4,
-            "insp_mf1": 0.3728,
-            "feeder_wape": 0.1975,
+            "insp_mf1": 0.3934,
+            "feeder_wape": 0.1801,
             "mode": "synthetic_mock",
         })
 
@@ -55,8 +55,8 @@ def api_kpis():
         "total_loss_mwh": round(float(f_row[2] or 0), 1),
         "n_inspections": int(i_row[0]),
         "est_recovery_cr": round(float(i_row[1] or 0), 2),
-        "insp_mf1": 0.3728,
-        "feeder_wape": 0.1975,
+        "insp_mf1": 0.3934,
+        "feeder_wape": 0.1801,
     })
 
 
