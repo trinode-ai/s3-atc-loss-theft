@@ -35,7 +35,7 @@ def api_kpis():
             "n_inspections": 10133,
             "est_recovery_cr": 18.4,
             "insp_mf1": 0.3934,
-            "feeder_wape": 0.1801,
+            "feeder_wape": 0.1572,
             "mode": "synthetic_mock",
         })
 
@@ -56,7 +56,7 @@ def api_kpis():
         "n_inspections": int(i_row[0]),
         "est_recovery_cr": round(float(i_row[1] or 0), 2),
         "insp_mf1": 0.3934,
-        "feeder_wape": 0.1801,
+        "feeder_wape": 0.1572,
     })
 
 
