@@ -54,11 +54,16 @@ def _float_arg(name: str, default: float, min_val: float = 0.0, max_val: float =
 
 
 # ---------------------------------------------------------------------------
-# Entry Route
+# Entry & Health Check Routes
 # ---------------------------------------------------------------------------
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/healthz")
+def healthz():
+    return jsonify({"status": "ok", "data_available": service.has_real_data()}), 200
 
 
 # ---------------------------------------------------------------------------
@@ -335,4 +340,5 @@ def api_reports_summary():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5003, debug=False)
+    port = int(os.getenv("PORT", "5003"))
+    app.run(host="0.0.0.0", port=port, debug=False)

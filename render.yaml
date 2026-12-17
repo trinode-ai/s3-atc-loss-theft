@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: trinode-atc-intelligence
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements-render.txt
+    startCommand: gunicorn --chdir app server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: S3_OUT_DIR
+        value: /opt/render/project/src/local_outputs
