@@ -1,110 +1,235 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trinode-AI · AT&amp;C Loss &amp; Vigilance Audit Portal</title>
-  <style>
-    :root { --navy: #19325A; --orange: #C85A32; --bg: #F4F7FB; --card: #FFFFFF; --border: #E2E8F0; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0F172A; }
-    header { background: var(--navy); color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
-    main { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .kpi-label { font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 26px; font-weight: 700; color: var(--navy); margin-top: 4px; }
-    .kpi-sub { font-size: 12px; color: #475569; margin-top: 4px; }
-    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-    .pill-loss { background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
-  </style>
+  <title>Trinode-AI · Smart AT&amp;C Loss Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
-  <header>
-    <div>
-      <strong>Trinode-AI · AT&amp;C Loss &amp; Vigilance Intelligence</strong>
-      <span style="opacity:0.8; font-size:13px; margin-left:10px;">Odisha DISCOM Feeder Audit &amp; Sec. 135 Route Planner</span>
+  <div class="app-shell">
+    <div id="mobileBackdrop" class="mobile-backdrop"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <div class="brand-emblem">
+            <i data-lucide="zap" style="width:18px;height:18px;"></i>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Trinode-AI</div>
+            <div class="brand-sub">AT&amp;C Intelligence</div>
+          </div>
+        </div>
+        <button id="collapseSidebarBtn" class="icon-btn-dark" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- 1. Overview -->
+        <div class="nav-group">
+          <button class="nav-item active" data-view="overview" title="Overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span class="nav-label">Overview</span>
+          </button>
+        </div>
+
+        <!-- Live Predictor -->
+        <div class="nav-group">
+          <button class="nav-item" data-view="live-predictor" title="Live Model Predictor">
+            <i data-lucide="sparkles"></i>
+            <span class="nav-label">Live Predictor</span>
+          </button>
+        </div>
+
+        <!-- 2. Feeder Intelligence -->
+        <div class="nav-group open">
+          <button class="nav-item nav-parent" data-toggle-group title="Feeder Intelligence">
+            <i data-lucide="activity"></i>
+            <span class="nav-label">Feeder Intelligence</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="feeder-audit">Feeder Energy Audit</button>
+            <button class="nav-subitem" data-view="feeder-atc">AT&amp;C Loss Analysis</button>
+            <button class="nav-subitem" data-view="feeder-billing">Billing Efficiency</button>
+            <button class="nav-subitem" data-view="feeder-collection">Collection Efficiency</button>
+          </div>
+        </div>
+
+        <!-- 3. Inspection Intelligence -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Inspection Intelligence">
+            <i data-lucide="shield-alert"></i>
+            <span class="nav-label">Inspection Intelligence</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="insp-predictions">Inspection Predictions</button>
+            <button class="nav-subitem" data-view="insp-irregularity">Irregularity Analysis</button>
+            <button class="nav-subitem" data-view="insp-assessment">Assessment Estimation</button>
+          </div>
+        </div>
+
+        <!-- 4. Hotspot Intelligence -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Hotspot Intelligence">
+            <i data-lucide="flame"></i>
+            <span class="nav-label">Hotspot Intelligence</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="hotspot-feeders">Feeder Ranking</button>
+            <button class="nav-subitem" data-view="hotspot-areas">Area Ranking</button>
+            <button class="nav-subitem" data-view="hotspot-priority">Inspection Prioritization</button>
+          </div>
+        </div>
+
+        <!-- 5. Revenue Intelligence -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Revenue Intelligence">
+            <i data-lucide="indian-rupee"></i>
+            <span class="nav-label">Revenue Intelligence</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="rev-assessment">Assessment Analysis</button>
+            <button class="nav-subitem" data-view="rev-recovery">Recovery Potential</button>
+            <button class="nav-subitem" data-view="rev-simulator">Revenue Simulator</button>
+          </div>
+        </div>
+
+        <!-- 6. Reports and Audit -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Reports and Audit">
+            <i data-lucide="file-spreadsheet"></i>
+            <span class="nav-label">Reports &amp; Audit</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="rep-monthly">Monthly Reports</button>
+            <button class="nav-subitem" data-view="rep-feeder">Feeder Reports</button>
+            <button class="nav-subitem" data-view="rep-area">Area Reports</button>
+          </div>
+        </div>
+
+        <!-- 7. Model Performance -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Model Performance">
+            <i data-lucide="cpu"></i>
+            <span class="nav-label">Model Performance</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="model-accuracy">Model Accuracy</button>
+            <button class="nav-subitem" data-view="model-classification">Classification Metrics</button>
+            <button class="nav-subitem" data-view="model-regression">Regression Metrics</button>
+            <button class="nav-subitem" data-view="model-explainability">Explainability (SHAP)</button>
+          </div>
+        </div>
+
+        <!-- 8. Data Management -->
+        <div class="nav-group">
+          <button class="nav-item nav-parent" data-toggle-group title="Data Management">
+            <i data-lucide="database"></i>
+            <span class="nav-label">Data Management</span>
+            <i data-lucide="chevron-right" class="nav-chevron" style="width:14px;height:14px;"></i>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-subitem" data-view="data-overview">Dataset Overview</button>
+            <button class="nav-subitem" data-view="data-quality">Data Quality</button>
+            <button class="nav-subitem" data-view="data-missing">Missing Data</button>
+            <button class="nav-subitem" data-view="data-history">Prediction History</button>
+          </div>
+        </div>
+
+        <!-- 9. Settings -->
+        <div class="nav-group">
+          <button class="nav-item" data-view="settings" title="Settings">
+            <i data-lucide="settings"></i>
+            <span class="nav-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text" style="font-size:11px;color:var(--text-sidebar-muted);">
+          <div>Odisha DISCOM Audit</div>
+          <div class="mono" style="opacity:0.8;">S3 Dual-Task v3</div>
+        </div>
+        <button id="refreshDataBtn" class="icon-btn-dark" title="Refresh prediction artifacts">
+          <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+          <div class="global-search">
+            <i data-lucide="search"></i>
+            <input id="globalSearchInput" type="search" placeholder="Search feeder ID, name, division, section…" />
+          </div>
+          <span id="currentDateLabel" class="topbar-date"></span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="notifBtn" class="icon-btn" title="Priority Alerts" aria-label="Priority Alerts">
+            <i data-lucide="bell" style="width:17px;height:17px;"></i>
+            <span id="notifDot" class="notif-dot" style="display:none;"></span>
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <i id="themeIcon" data-lucide="moon" style="width:17px;height:17px;"></i>
+          </button>
+          <div class="profile-pill">
+            <span class="profile-avatar">EA</span>
+            <span style="font-weight:500;">Energy Auditor</span>
+          </div>
+        </div>
+
+        <div id="notifPopover" class="popover" role="dialog" aria-label="Notifications">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong class="serif-heading" style="font-size:15px;">Priority Alerts</strong>
+            <button id="closeNotifBtn" class="btn btn-sm">Close</button>
+          </div>
+          <div id="notifList" class="alert-list"></div>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace">
+        <!-- Dynamically rendered views -->
+      </main>
     </div>
-    <span class="badge">Human Verification Required · Zero Auto-Penalties</span>
-  </header>
+  </div>
 
-  <main>
-    <div class="kpis">
-      <div class="card">
-        <div class="kpi-label">Avg Predicted AT&amp;C Loss</div>
-        <div class="kpi-val" style="color: var(--orange);" id="k-loss">--</div>
-        <div class="kpi-sub">OERC state avg: 14.6% (FY25–26)</div>
+  <!-- Detail Modal (Feeder / Inspection Explainability) -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;">
+        <div>
+          <h2 id="modalTitle" class="serif-heading" style="margin:0;font-size:24px;color:var(--forest);"></h2>
+          <div id="modalSubtitle" style="font-size:12.5px;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+        <button id="closeModalBtn" class="btn btn-sm">
+          <i data-lucide="x" style="width:14px;height:14px;"></i> Close
+        </button>
       </div>
-      <div class="card">
-        <div class="kpi-label">Inspection Macro-F1</div>
-        <div class="kpi-val" id="k-mf1">--</div>
-        <div class="kpi-sub">vs 0.2386 division baseline</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Feeder Billed WAPE</div>
-        <div class="kpi-val" id="k-wape">--</div>
-        <div class="kpi-sub">vs 0.2154 baseline</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Est. Test Assessment</div>
-        <div class="kpi-val" id="k-rec">--</div>
-        <div class="kpi-sub">Across 10,133 flagged keys</div>
-      </div>
+      <div id="modalBody"></div>
     </div>
+  </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <div class="kpi-label" style="margin-bottom:8px;">Top High-Loss Feeders (Billing vs Collection Decomposition)</div>
-        <table>
-          <thead><tr><th>Feeder</th><th>Month</th><th>Input kWh</th><th>Billing %</th><th>Coll %</th><th>AT&amp;C Loss</th></tr></thead>
-          <tbody id="f-body"></tbody>
-        </table>
-      </div>
-      <div class="card">
-        <div class="kpi-label" style="margin-bottom:8px;">Route-Grouped Inspection Hotspots (By Section)</div>
-        <table>
-          <thead><tr><th>Section</th><th>Division</th><th>Targets</th><th>Top Type</th><th>Est. ₹ Lakhs</th></tr></thead>
-          <tbody id="i-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    async function init() {
-      const k = await (await fetch('/api/kpis')).json();
-      document.getElementById('k-loss').textContent = k.avg_atc_loss_pct + '%';
-      document.getElementById('k-mf1').textContent = k.insp_mf1.toFixed(4);
-      document.getElementById('k-wape').textContent = k.feeder_wape.toFixed(4);
-      document.getElementById('k-rec').textContent = '₹ ' + k.est_recovery_cr + ' Cr';
-
-      const hotspots = await (await fetch('/api/hotspots')).json();
-      document.getElementById('f-body').innerHTML = hotspots.slice(0, 15).map(r => `
-        <tr>
-          <td>${r.feeder_name || r.feeder_mask_id}</td>
-          <td>${r.month}</td>
-          <td>${r.input_energy_kwh.toLocaleString()}</td>
-          <td>${r.billing_eff_pct}%</td>
-          <td>${r.collection_eff_pct}%</td>
-          <td><span class="pill-loss">${r.atc_loss_pct}%</span></td>
-        </tr>
-      `).join('');
-
-      const insps = await (await fetch('/api/inspections')).json();
-      document.getElementById('i-body').innerHTML = insps.slice(0, 15).map(r => `
-        <tr>
-          <td>${r.section}</td>
-          <td>${r.division}</td>
-          <td>${r.n_targets}</td>
-          <td>${r.top_irregularity}</td>
-          <td>₹ ${r.est_assessment_lakhs}L</td>
-        </tr>
-      `).join('');
-    }
-    init();
-  </script>
+  <script src="/static/js/charts.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
 </body>
 </html>

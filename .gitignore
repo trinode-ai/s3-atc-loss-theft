@@ -1,13 +1,25 @@
-# Challenge data & outputs (NEVER commit)
+# Challenge data, trained models & local outputs (NEVER commit)
 *.parquet
 *.csv
+*.xlsx
+*.xls
+*.pdf
 *.pkl
 *.joblib
+*.cbm
+*.lgb
+*.model
+*.onnx
 *.pt
 *.pth
 *.h5
+*.bin
+*_evaluation.json
+*_quality.json
+*_audit_log.jsonl
 statement_*/
 data/
+models/
 local_outputs/
 artifacts/
 catboost_info/
